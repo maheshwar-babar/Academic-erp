@@ -1,0 +1,31 @@
+erDiagram
+    direction LR
+    app_users ||--o| students : "user_id"
+    students ||--o{ fee_bills : "student_id"
+    fee_bills ||--o{ fee_payments : "bill_id"
+    app_users {
+        BIGINT id PK
+        VARCHAR email UK
+        VARCHAR role
+    }
+    students {
+        BIGINT id PK
+        BIGINT user_id FK, UK
+        VARCHAR roll_number UK
+        VARCHAR full_name
+    }
+    fee_bills {
+        BIGINT id PK
+        BIGINT student_id FK
+        VARCHAR title
+        DECIMAL total_amount
+        DATE due_date
+    }
+    fee_payments {
+        BIGINT id PK
+        BIGINT bill_id FK
+        INT instalment_no
+        DECIMAL amount
+        DATETIME paid_at
+        VARCHAR reference_no UK
+    }

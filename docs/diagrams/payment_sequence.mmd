@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor S as Student
+    participant R as React
+    participant G as Google
+    participant B as Spring Boot
+    participant D as MySQL
+    S->>R: Sign in with Google
+    R->>G: Request sign-in
+    G-->>R: ID token (JWT)
+    R->>B: GET /api/me (Bearer token)
+    B->>G: Fetch public keys (cached)
+    B->>D: Find role by email
+    B-->>R: name and role
+    R->>B: GET /api/student/bills
+    B-->>R: due bills
+    S->>R: Enter instalment amount
+    R->>B: POST /api/student/bills/{id}/payments
+    B->>D: SELECT bill FOR UPDATE
+    B->>D: Read earlier instalments
+    alt amount is within remaining balance
+        B->>D: INSERT fee_payments, COMMIT
+        B-->>R: 201 updated bill
+    else bill already paid or amount too high
+        B-->>R: 409 or 400 with message
+    end

@@ -1,0 +1,34 @@
+classDiagram
+    direction LR
+    class AppUser {
+        -Long id
+        -String email
+        -Role role
+    }
+    class Role {
+        <<enumeration>>
+        ADMIN
+        USER
+    }
+    class Student {
+        -Long id
+        -String rollNumber
+        -String fullName
+    }
+    class FeeBill {
+        -Long id
+        -String title
+        -BigDecimal totalAmount
+        -LocalDate dueDate
+    }
+    class FeePayment {
+        -Long id
+        -int instalmentNo
+        -BigDecimal amount
+        -LocalDateTime paidAt
+        -String referenceNo
+    }
+    AppUser --> Role : has
+    Student "0..1" --> "1" AppUser : logs in as
+    Student "1" <-- "0..*" FeeBill : billed to
+    FeeBill "1" <-- "0..*" FeePayment : instalment of
